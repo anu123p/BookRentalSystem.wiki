@@ -106,41 +106,182 @@ Sample Response Body:
 
 * > > When User is not found:
 
-   {
- 
-     "statusCode": 200,
+       {
+        "statusCode": 200,
 
-     "headers": {
+        "headers": {
 
-     "Content-Type": "application/json",
+        "Content-Type": "application/json",
 
-     "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-    
-     "Access-Control-Allow-Methods": "OPTIONS,GET",
-    
-     "Access-Control-Allow-Origin": "*",
-    
-     "Access-Control-Allow-Credentials": true,
-    
-     "X-Requested-With": "*"
-  
-    },
-  
-     "body": "No user found with this username"
+        "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
 
-    }
+        "Access-Control-Allow-Methods": "OPTIONS,GET",
+
+        "Access-Control-Allow-Origin": "*",
+
+        "Access-Control-Allow-Credentials": true,
+
+        "X-Requested-With": "*"
+
+       },
+
+       "body": "No user found with this username"
+       }
 
 ### 3) updateBookStatus:
 
-Description:
-EndPoint URL:
-Request Body:
+Description: This Api will update book issuing status . If it is issued to some user then it'll update the book details with status = 
+'Issued' and username = "$username" . It is it returned back to library then status will be updated to "available", which means that books is available to rent out from library.
+
+
+EndPoint URL: https://c5aga9wn6k.execute-api.us-east-1.amazonaws.com/default/updateBookStatus
+
+Method: POST
+
+Request Body: 
+
+username will be admin by default for returning books: 
+
+    {
+      "statusupdateto": "available",
+      "title": "Operating System Concepts2",
+      "username": "admin"
+     }
+
+username is going to be the username of the person the book is being issued to: 
+
+    {
+      "statusupdateto": "issued",
+      "title": "Operating System Concepts",
+      "username": "aparmar"
+     }
+#aparmar is the user name book is being issued to 
+
+
 Sample Response Body:
+
+When book is being returned: 
+
+    {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+        "Access-Control-Allow-Methods": "OPTIONS,POST",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Credentials": true,
+        "X-Requested-With": "*"
+      },
+      "body": {
+        "Attributes": {
+            "active": true,
+            "username": "admin",
+            "id": 1,
+            "bookstatus": "available",
+            "author": [
+                "Abraham Silberschatz",
+                "Greg Gagne"
+            ],
+            "title": "Operating System Concepts2"
+          }
+        }
+       }
+
+When book is being issued:
+
+    {
+     "statusCode": 200,
+     "headers": {
+     "Content-Type": "application/json",
+     "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+     "Access-Control-Allow-Methods": "OPTIONS,POST",
+     "Access-Control-Allow-Origin": "*",
+     "Access-Control-Allow-Credentials": true,
+     "X-Requested-With": "*"
+    },
+    "body": {
+      "Attributes": {
+        "active": true,
+        "username": "aparmar",
+        "id": 2,
+        "bookstatus": "issued",
+        "author": [
+           "Abraham Silberschatz",
+           "Greg Gagne"
+           ],
+         "title": "Operating System Concepts"
+       }
+     }
+   }
+
+
 
 
 ### 4) getBooksList:
 
-Description:
-EndPoint URL:
-Request Body:
+Description: This API will return all the books available to rent out. 
+
+EndPoint URL: https://51st8baw13.execute-api.us-east-1.amazonaws.com/default/getBooksList
+
+Method: GET
+
+Request Body: No request body
+
 Sample Response Body:
+
+     {
+      "statusCode": 200,
+      "headers": {
+         "Content-Type": "application/json",
+         "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+         "Access-Control-Allow-Methods": "OPTIONS,POST",
+         "Access-Control-Allow-Origin": "*",
+         "Access-Control-Allow-Credentials": true,
+         "X-Requested-With": "*"
+
+    },
+
+    "body": {
+
+        "Items": [
+
+            {
+                "active": true,
+                "username": "admin",
+                "id": 3,
+                "bookstatus": "available",
+                "title": "Operating System Concepts3",
+                "author": [
+                    "Abraham Silberschatz",
+                    "Greg Gagne"
+                ]
+            },
+            {
+                "active": true,
+                "username": "aparmar",
+                "id": 2,
+                "bookstatus": "issued",
+                "author": [
+                    "Abraham Silberschatz",
+                    "Greg Gagne"
+                ],
+                "title": "Operating System Concepts"
+            },
+            {
+                "active": true,
+                "username": "admin",
+                "id": 1,
+                "bookstatus": "available",
+                "title": "Operating System Concepts2",
+                "author": [
+                    "Abraham Silberschatz",
+                    "Greg Gagne"
+                ]
+            }
+        ],
+        "Count": 3,
+        "ScannedCount": 4
+      }
+     }
+
+
