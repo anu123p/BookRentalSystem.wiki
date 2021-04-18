@@ -2,13 +2,13 @@
 
 ### 1) adduser: 
 
-Description: This API is called to add new User to the book Rental System. 
+**Description:** This API is called to add new User to the book Rental System. 
 
-EndPoint URL: https://qen9j6ly9b.execute-api.us-east-1.amazonaws.com/default/adduser'
+**EndPoint URL:** https://qen9j6ly9b.execute-api.us-east-1.amazonaws.com/default/adduser'
 
-Method: POST
+**Method:** POST
 
-Request Body:  
+**Request Body:**  
 
     { "key1":${username},
       "key2":${firstname}, 
@@ -16,7 +16,7 @@ Request Body:
       "key4":${email} 
      };
 
-Sample Response Body:  
+**Sample Response Body:**  
 
 
   
@@ -51,13 +51,13 @@ Sample Response Body:
 
 ### 2) login:
 
-Description: This API is called to validate the existing user for login purpose. This API will return successful message on finding the requested user in the Database.
+**Description:** This API is called to validate the existing user for login purpose. This API will return successful message on finding the requested user in the Database.
 
-EndPoint URL: https://l9el4bn6z9.execute-api.us-east-1.amazonaws.com/default/login
+**EndPoint URL:** https://l9el4bn6z9.execute-api.us-east-1.amazonaws.com/default/login
 
-Method: GET
+**Method:** GET
 
-Request Body: 
+**Request Body:** 
  
      {
 
@@ -65,7 +65,7 @@ Request Body:
 
       }
 
-Sample Response Body: 
+**Sample Response Body:** 
 
 * > > When User is found: 
 
@@ -130,7 +130,7 @@ Sample Response Body:
 
 ### 3) updateBookStatus:
 
-Description: This Api will update book issuing status . If it is issued to some user then it'll update the book details with status = 
+**Description:** This Api will update book issuing status . If it is issued to some user then it'll update the book details with status = 
 'Issued' and username = "$username" . It is it returned back to library then status will be updated to "available", which means that books is available to rent out from library.
 
 
@@ -138,9 +138,9 @@ Description: This Api will update book issuing status . If it is issued to some 
 
 **Method:** POST
 
-**Request Body: **
+**Request Body:**
 
-To return books: username will be admin by default for returning books
+**To return books:** username will be admin by default for returning books
 
      {
        "statusupdateto": "available",
@@ -148,7 +148,7 @@ To return books: username will be admin by default for returning books
        "rentedby": "admin"
       }
 
-To rent books: username is going to be the username of the person the book is being issued to: 
+**To rent books:** username is going to be the username of the person the book is being issued to: 
 
       {
         "statusupdateto": "notAvailable",
@@ -160,7 +160,7 @@ To rent books: username is going to be the username of the person the book is be
 
 **Sample Response Body:**
 
-When book is being returned: 
+**When book is being returned:** 
 
     {
      "statusCode": 200,
@@ -187,7 +187,7 @@ When book is being returned:
     }
   }
 
-When book is being issued:
+**When book is getting issued:**
 
      {
        "statusCode": 200,
@@ -219,15 +219,17 @@ When book is being issued:
 
 ### 4) getBooksList:
 
-Description: This API will return all the books available to rent out. 
+**Description:** This API will return all the books available to rent out. 
 
-EndPoint URL: https://51st8baw13.execute-api.us-east-1.amazonaws.com/default/getBooksList
+**EndPoint URL:** https://51st8baw13.execute-api.us-east-1.amazonaws.com/default/getBooksList
 
-Method: GET
+**Method:** GET
 
-Request Body: No request body
+**Use case 1 :** to get list of all books available to rent .
 
-Sample Response Body: 
+**Request Body:** No request body
+
+**Sample Response Body:** 
 
     {
     "statusCode": 200,
@@ -254,31 +256,80 @@ Sample Response Body:
             },
             {
                 "active": true,
-                "id": 2,
-                "rentedby": "aparmar",
+                "id": 4,
+                "rentedby": "admin",
+                "title": "Operating System Concepts4",
                 "author": [
                     "Abraham Silberschatz",
                     "Greg Gagne"
                 ],
-                "title": "Operating System Concepts",
-                "status": "notAvailable"
+                "status": "available"
             },
             {
                 "active": true,
-                "id": 1,
+                "id": 6,
                 "rentedby": "admin",
+                "title": "Development in Python ",
                 "author": [
-                    "Abraham Silberschatz",
-                    "Greg Gagne"
+                    "John doe"
                 ],
-                "title": "Operating System Concepts2",
+                "status": "available"
+            },
+            {
+                "active": true,
+                "id": 5,
+                "rentedby": "admin",
+                "title": "Introduction to programming",
+                "author": [
+                    "Abraham"
+                ],
                 "status": "available"
             }
         ],
-        "Count": 3,
-        "ScannedCount": 4
-     }
+        "Count": 4,
+        "ScannedCount": 6
+       }
     }
+
+**Use case 2 :** To get list of all books rented by particular user.
+
+**Request Body:** 
+
+      {
+        "rentedby":"test1"
+      } 
+
+**Response Body:**
+
+    {
+    "statusCode": 200,
+    "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+    "Access-Control-Allow-Methods": "OPTIONS,POST",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Credentials": true,
+    "X-Requested-With": "*"
+     },
+     "body": {
+     "Items": [
+      {
+        "active": true,
+        "id": 1,
+        "rentedby": "test1",
+        "author": [
+          "Abraham Silberschatz",
+          "Greg Gagne"
+        ],
+        "status": "notAvailable",
+        "title": "Operating System Concepts2"
+        }
+       ],
+       "Count": 1,
+       "ScannedCount": 6
+        }
+       }
+
 
 
 
