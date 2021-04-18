@@ -134,85 +134,85 @@ Description: This Api will update book issuing status . If it is issued to some 
 'Issued' and username = "$username" . It is it returned back to library then status will be updated to "available", which means that books is available to rent out from library.
 
 
-EndPoint URL: https://c5aga9wn6k.execute-api.us-east-1.amazonaws.com/default/updateBookStatus
+**EndPoint URL:** https://c5aga9wn6k.execute-api.us-east-1.amazonaws.com/default/updateBookStatus
 
-Method: POST
+**Method:** POST
 
-Request Body: 
+**Request Body: **
 
-username will be admin by default for returning books: 
+To return books: username will be admin by default for returning books
 
-    {
-      "statusupdateto": "available",
-      "title": "Operating System Concepts2",
-      "username": "admin"
-     }
+     {
+       "statusupdateto": "available",
+       "title": "Operating System Concepts",
+       "rentedby": "admin"
+      }
 
-username is going to be the username of the person the book is being issued to: 
+To rent books: username is going to be the username of the person the book is being issued to: 
 
-    {
-      "statusupdateto": "issued",
-      "title": "Operating System Concepts",
-      "username": "aparmar"
-     }
+      {
+        "statusupdateto": "notAvailable",
+        "title": "Operating System Concepts",
+        "rentedby": "aparmar"
+      }
 #aparmar is the user name book is being issued to 
 
 
-Sample Response Body:
+**Sample Response Body:**
 
 When book is being returned: 
 
     {
-      "statusCode": 200,
-      "headers": {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-        "Access-Control-Allow-Methods": "OPTIONS,POST",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Credentials": true,
-        "X-Requested-With": "*"
-      },
-      "body": {
-        "Attributes": {
-            "active": true,
-            "username": "admin",
-            "id": 1,
-            "bookstatus": "available",
-            "author": [
-                "Abraham Silberschatz",
-                "Greg Gagne"
-            ],
-            "title": "Operating System Concepts2"
-          }
-        }
-       }
-
-When book is being issued:
-
-    {
      "statusCode": 200,
      "headers": {
-     "Content-Type": "application/json",
-     "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-     "Access-Control-Allow-Methods": "OPTIONS,POST",
-     "Access-Control-Allow-Origin": "*",
-     "Access-Control-Allow-Credentials": true,
-     "X-Requested-With": "*"
+      "Content-Type": "application/json",
+      "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+      "Access-Control-Allow-Methods": "OPTIONS,POST",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Credentials": true,
+      "X-Requested-With": "*"
     },
     "body": {
       "Attributes": {
+      "active": true,
+      "id": 2,
+      "rentedby": "admin",
+      "author": [
+        "Abraham Silberschatz",
+        "Greg Gagne"
+      ],
+      "status": "available",
+      "title": "Operating System Concepts"
+      }
+    }
+  }
+
+When book is being issued:
+
+     {
+       "statusCode": 200,
+       "headers": {
+                    "Content-Type": "application/json",
+                    "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+                    "Access-Control-Allow-Methods": "OPTIONS,POST",
+                   "Access-Control-Allow-Origin": "*",
+                   "Access-Control-Allow-Credentials": true,
+                   "X-Requested-With": "*"
+                 },
+        "body": {
+        "Attributes": {
         "active": true,
-        "username": "aparmar",
         "id": 2,
-        "bookstatus": "issued",
+        "rentedby": "aparmar",
         "author": [
            "Abraham Silberschatz",
            "Greg Gagne"
-           ],
+         ],
+        "status": "notAvailable",
          "title": "Operating System Concepts"
-       }
-     }
-   }
+        }
+      }
+    }
 
 
 
@@ -227,61 +227,58 @@ Method: GET
 
 Request Body: No request body
 
-Sample Response Body:
+Sample Response Body: 
 
-     {
-      "statusCode": 200,
-      "headers": {
-         "Content-Type": "application/json",
-         "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
-         "Access-Control-Allow-Methods": "OPTIONS,POST",
-         "Access-Control-Allow-Origin": "*",
-         "Access-Control-Allow-Credentials": true,
-         "X-Requested-With": "*"
-
+    {
+    "statusCode": 200,
+    "headers": {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+        "Access-Control-Allow-Methods": "OPTIONS,POST",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Credentials": true,
+        "X-Requested-With": "*"
     },
-
     "body": {
-
         "Items": [
-
             {
                 "active": true,
-                "username": "admin",
                 "id": 3,
-                "bookstatus": "available",
+                "rentedby": "admin",
                 "title": "Operating System Concepts3",
                 "author": [
                     "Abraham Silberschatz",
                     "Greg Gagne"
-                ]
+                ],
+                "status": "available"
             },
             {
                 "active": true,
-                "username": "aparmar",
                 "id": 2,
-                "bookstatus": "issued",
+                "rentedby": "aparmar",
                 "author": [
                     "Abraham Silberschatz",
                     "Greg Gagne"
                 ],
-                "title": "Operating System Concepts"
+                "title": "Operating System Concepts",
+                "status": "notAvailable"
             },
             {
                 "active": true,
-                "username": "admin",
                 "id": 1,
-                "bookstatus": "available",
-                "title": "Operating System Concepts2",
+                "rentedby": "admin",
                 "author": [
                     "Abraham Silberschatz",
                     "Greg Gagne"
-                ]
+                ],
+                "title": "Operating System Concepts2",
+                "status": "available"
             }
         ],
         "Count": 3,
         "ScannedCount": 4
-      }
      }
+    }
+
 
 
