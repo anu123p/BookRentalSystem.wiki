@@ -10,11 +10,13 @@
 
 **Request Body:**  
 
-    { "key1":${username},
-      "key2":${firstname}, 
-      "key3":${lastname}, 
-      "key4":${email} 
-     };
+    {
+     "username": "value1",
+     "firstname": "value2",
+     "lastname": "value3",
+     "email": "value4",
+     "password": "value5"
+   }
 
 **Sample Response Body:**  
 
@@ -62,6 +64,8 @@
      {
 
       "username": "aparmar"
+      "password": "password"
+
 
       }
 
@@ -329,6 +333,73 @@
        "ScannedCount": 6
         }
        }
+
+### 5) addbooks:
+
+URL: https://16jf7g3elc.execute-api.us-east-1.amazonaws.com/default/addbooks
+
+METHOD: POST
+
+Request Body: 
+
+    {
+     "title": "Operating System Concepts2",
+     "author": [ "Abraham Silberschatz", "Greg Gagne","test123" ]
+    }
+
+Response Body:
+
+   {
+       "statusCode": 200,
+       "headers": {
+            "Content-Type": "application/json",
+            "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+            "Access-Control-Allow-Methods": "OPTIONS,POST",
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Credentials": true,
+            "X-Requested-With": "*"
+               },
+       "body": "\"Book added successfully!\""
+   }
+
+### 6) Remove Books:
+
+URL: https://5w0xedmfh4.execute-api.us-east-1.amazonaws.com/default/removebooks
+
+Method: DELETE
+
+Request Body: 
+
+  {
+  "title": "Think Java two"
+  }
+
+Response Body: 
+
+    {
+       "statusCode": 200,
+       "headers": {
+          "Content-Type": "application/json",
+          "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
+          "Access-Control-Allow-Methods": "OPTIONS,POST",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Credentials": true,
+          "X-Requested-With": "*"
+      },
+      "body": {
+          "Attributes": {
+              "active": false,
+              "id": 4,
+              "rentedby": "admin",
+              "author": [
+                 "Allen B. Downey"
+            ],
+            "status": "available",
+            "title": "Think Java two"
+          }
+      }
+  }
+
 
 
 
