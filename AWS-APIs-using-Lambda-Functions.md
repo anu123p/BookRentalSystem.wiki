@@ -349,9 +349,9 @@ Request Body:
 
 Response Body:
 
-   {
-       "statusCode": 200,
-       "headers": {
+     {
+           "statusCode": 200,
+          "headers": {
             "Content-Type": "application/json",
             "Access-Control-Allow-Headers": "Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token",
             "Access-Control-Allow-Methods": "OPTIONS,POST",
@@ -359,8 +359,8 @@ Response Body:
             "Access-Control-Allow-Credentials": true,
             "X-Requested-With": "*"
                },
-       "body": "\"Book added successfully!\""
-   }
+         "body": "\"Book added successfully!\""
+      }
 
 ### 6) Remove Books:
 
@@ -398,7 +398,7 @@ Response Body:
             "title": "Think Java two"
           }
       }
-  }
+    }
 
 
 
