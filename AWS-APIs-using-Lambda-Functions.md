@@ -15,7 +15,8 @@
      "firstname": "value2",
      "lastname": "value3",
      "email": "value4",
-     "password": "value5"
+     "password": "value5",
+     "role": "admin/member"
    }
 
 **Sample Response Body:**  
