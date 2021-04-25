@@ -146,19 +146,19 @@
 
 **To return books:** username will be admin by default for returning books
 
-     {
-       "statusupdateto": "available",
-       "title": "Operating System Concepts",
-       "rentedby": "admin"
+      {
+        "statusupdateto": "available",
+        "id":5,
+        "rentedby": "admin"
       }
 
 **To rent books:** username is going to be the username of the person the book is being issued to: 
 
-      {
-        "statusupdateto": "notAvailable",
-        "title": "Operating System Concepts",
-        "rentedby": "aparmar"
-      }
+        {
+         "statusupdateto": "notavailable",
+         "id":5,
+         "rentedby": "aparmar"
+        }
 #aparmar is the user name book is being issued to 
 
 
